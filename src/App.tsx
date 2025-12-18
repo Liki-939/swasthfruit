@@ -23,21 +23,21 @@ const FEATURES = [
 
 const PRODUCTS = [
   // FRUITS
-  { name: "Kids Fruit Box – Weekly", price: "₹489 / week", tag: "Fruits", img: "/images.jpeg" },
-  { name: "Kids Fruit Box – Monthly", price: "₹1699 / month", tag: "Fruits", img: "/images.jpeg", popular: true },
+  { name: "Kids Fruit Box – Weekly", price: "₹499 / week", tag: "Fruits", img: "/bowll.PNG" },
+  { name: "Kids Fruit Box – Monthly", price: "₹1299 / month", tag: "Fruits", img: "/bowll.PNG", popular: true },
 
-  { name: "Adults Fruit Box – Weekly", price: "₹489 / week", tag: "Fruits", img: "/images.jpeg" },
-  { name: "Adults Fruit Box – Monthly", price: "₹1699 / month", tag: "Fruits", img: "/images.jpeg" },
+  { name: "Medium Fruit Box – Weekly", price: "₹579 / week", tag: "Fruits", img: "/bowl2.PNG" },
+  { name: "Medium Fruit Box – Monthly", price: "₹1899 / month", tag: "Fruits", img: "/bowl2.PNG" },
 
-  { name: "Diabetic Fruit Box – Weekly", price: "₹489 / week", tag: "Fruits", img: "/images.jpeg" },
-  { name: "Diabetic Fruit Box – Monthly", price: "₹1699 / month", tag: "Fruits", img: "/images.jpeg" },
+  { name: "Large Fruit Box – Weekly", price: "₹600 / week", tag: "Fruits", img: "/bowl2.PNG" },
+  { name: "Large Fruit Box – Monthly", price: "₹2199 / month", tag: "Fruits", img: "/bowl2.PNG"  },
 
   // JUICES
-  { name: "Cold-Pressed Juices – Weekly", price: "₹499 / week", tag: "Juices", img: "/image copy.png" },
-  { name: "Cold-Pressed Juices – Monthly", price: "₹1799 / month", tag: "Juices", img: "/image copy.png", popular: true },
+  { name: "Cold-Pressed Juices – Weekly", price: "₹579 / week", tag: "Juices", img: "/juice1.JPG" },
+  { name: "Cold-Pressed Juices – Monthly", price: "₹1899 / month", tag: "Juices", img: "/juice2.JPG", popular: true },
 
-  { name: "ABC Juice – Weekly", price: "₹499 / week", tag: "Juices", img: "/image copy.png" },
-  { name: "ABC Juice – Monthly", price: "₹1799 / month", tag: "Juices", img: "/image copy.png" },
+  { name: "ABC Juice – Weekly", price: "₹649 / week", tag: "Juices", img: "/abc1.PNG" },
+  { name: "ABC Juice – Monthly", price: "₹2199 / month", tag: "Juices", img: "/abc2.png" },
 ];
 
 const PREBOOK = "https://wa.me/7416475983";
@@ -48,7 +48,7 @@ const App: React.FC = () => {
   const [loading, setLoading] = useState(true);
 
   useEffect(() => {
-    setTimeout(() => setLoading(false), 1000);
+    setTimeout(() => setLoading(false), 800);
   }, []);
 
   if (loading) {
@@ -70,10 +70,9 @@ const App: React.FC = () => {
 
       {/* HEADER */}
       <header className="header">
-       <div className="logo-circle">
-  <img src="/logo.png" alt="Swasthfruit Logo" />
-</div>
-
+        <div className="logo-circle">
+          <img src="/logo.png" alt="Swasthfruit Logo" />
+        </div>
       </header>
 
       {/* HERO */}
@@ -110,7 +109,7 @@ const App: React.FC = () => {
 
       {/* FRUITS */}
       <section className="section light">
-        <h2>Fruit Box Plans</h2>
+        <h2 className="section-title fruit-title">🍎 Fruit Box Plans</h2>
         <div className="product-grid">
           {fruitProducts.map((p, i) => (
             <ProductCard key={i} {...p} />
@@ -120,7 +119,7 @@ const App: React.FC = () => {
 
       {/* JUICES */}
       <section className="section">
-        <h2>Juice Subscriptions</h2>
+        <h2 className="section-title juice-title">🥤 Juice Subscriptions</h2>
         <div className="product-grid">
           {juiceProducts.map((p, i) => (
             <ProductCard key={i} {...p} />
@@ -145,11 +144,32 @@ const ProductCard = ({ name, price, img, tag, popular }: any) => (
     {popular && <span className="badge">Most Popular</span>}
     <span className={`tag ${tag === "Juices" ? "juice" : "fruit"}`}>{tag}</span>
 
-    <img src={img} alt={name} />
+    <div className="product-image-wrap">
+      <img src={img} alt={name} />
+    </div>
+
     <div className="product-info">
+      <br></br>
       <h3>{name}</h3>
-      <strong>{price}</strong>
-      <a href={PREBOOK} target="_blank">Book Now</a>
+      <h3>{price}</h3>
+      <br></br>
+      <a
+  href={PREBOOK}
+  target="_blank"
+  style={{
+    padding: ".9rem 2.4rem",
+    borderRadius: "999px",
+    background: "#10B981",
+    color: "#fff",
+    fontWeight: 700,
+    textDecoration: "none",
+    display: "inline-block",
+    marginTop: "0.6rem"
+  }}
+>
+  Book Now
+</a>
+
     </div>
   </div>
 );
@@ -173,45 +193,31 @@ body{font-family:system-ui;background:#fff;color:#111}
   background:#ECFDF5;
 }
 
-/* ================= HEADER ================= */
-/* ================= HEADER ================= */
-/* ================= HEADER ================= */
-.header {
-  height: 64px;
-  background: #ffffff;
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  position: sticky;
-  top: 0;
-  z-index: 100;
-  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.08);
+/* HEADER */
+.header{
+  height:64px;
+  background:#fff;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  position:sticky;
+  top:0;
+  z-index:100;
+  box-shadow:0 2px 6px rgba(0,0,0,.08);
 }
-
-/* ================= LOGO CIRCLE ================= */
-.logo-circle {
-  width: 48px;
-  height: 48px;
-  border-radius: 50%;
-  border: 2px solid #10B981;
-  background: #ffffff;
-
-  display: flex;
-  align-items: center;
-  justify-content: center;
-
-  overflow: hidden;   /* 🔑 prevents bleed */
+.logo-circle{
+  width:70px;height:70px;
+  border-radius:50%;
+  border:2px solid #10B981;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  overflow:hidden;
 }
-
-/* ================= LOGO IMAGE ================= */
-.logo-circle img {
-  width: 28px;
-  height: 28px;
-  object-fit: contain;
-  display: block;
+.logo-circle img{
+  width:70px;height:70px;
+  object-fit:contain;
 }
-
-
 
 /* HERO */
 .hero{
@@ -219,10 +225,7 @@ body{font-family:system-ui;background:#fff;color:#111}
   text-align:center;
   background:linear-gradient(135deg,#ECFDF5,#F0FDF4);
 }
-.hero h1{
-  font-size:clamp(2rem,5vw,3.2rem);
-  line-height:1.1;
-}
+.hero h1{font-size:clamp(2rem,5vw,3.2rem)}
 .green{color:#10B981}
 .yellow{color:#D97706}
 .hero p{margin:1rem 0 1.5rem;font-size:1.1rem}
@@ -259,7 +262,24 @@ body{font-family:system-ui;background:#fff;color:#111}
   margin:auto;
 }
 .section.light{background:#F9FAFB}
-.section h2{font-size:2rem}
+.section h2{font-size:2rem;margin-bottom:1.5rem}
+
+/* SECTION TITLES */
+.section-title{
+  display:inline-block;
+  padding:.4rem 1.4rem;
+  border-radius:999px;
+}
+.fruit-title{
+  background:#ECFDF5;
+  border:2px solid #10B981;
+  color:#10B981;
+}
+.juice-title{
+  background:#FEF2F2;
+  border:2px solid #EF4444;
+  color:#EF4444;
+}
 
 /* FEATURES */
 .feature-grid{
@@ -273,7 +293,6 @@ body{font-family:system-ui;background:#fff;color:#111}
   border-radius:1.2rem;
   box-shadow:0 12px 24px rgba(0,0,0,.08);
 }
-.feature-card h3{margin:.6rem 0}
 
 /* PRODUCTS */
 .product-grid{
@@ -281,7 +300,6 @@ body{font-family:system-ui;background:#fff;color:#111}
   display:grid;
   gap:2rem;
 }
-
 .product-card{
   background:#fff;
   border-radius:1.2rem;
@@ -289,20 +307,22 @@ body{font-family:system-ui;background:#fff;color:#111}
   overflow:hidden;
   position:relative;
 }
-
-.product-card img{
-  width:100%;
-  height:170px;
-  object-fit:cover;
+.product-image-wrap{
+  height:180px;
+  background:#F9FAFB;
+  display:flex;
+  justify-content:center;
+  align-items:center;
 }
-
+.product-image-wrap img{
+  max-width:100%;
+  max-height:100%;
+  object-fit:contain;
+}
 .product-info{
   padding:1.2rem;
   text-align:left;
 }
-
-.product-info h3{font-size:1.05rem}
-.product-info strong{display:block;margin:.4rem 0}
 .product-info a{
   color:#10B981;
   font-weight:600;
@@ -321,7 +341,6 @@ body{font-family:system-ui;background:#fff;color:#111}
 }
 .tag.fruit{background:#10B981}
 .tag.juice{background:#EF4444}
-
 .badge{
   position:absolute;
   top:12px;
@@ -350,6 +369,6 @@ body{font-family:system-ui;background:#fff;color:#111}
     grid-template-columns:1.2fr 1fr;
     align-items:center;
   }
-  .product-card img{height:200px}
+  .product-image-wrap{height:200px}
 }
 `;
